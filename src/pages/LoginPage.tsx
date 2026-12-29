@@ -1,15 +1,22 @@
+import { useLocation, useNavigate, type Location } from 'react-router-dom';
 import { useAuth, type Role } from '../auth/AuthContext';
+
+interface LoginState {
+  from?: Location;
+}
 
 export default function LoginPage() {
   const { user, login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // TODO: read where the user wanted to go from location.state.from (set by ProtectedRoute).
-  //       Fall back to '/dashboard' when there is none.
-  const from = '/dashboard';
+  // ProtectedRoute put the blocked location here; fall back to the dashboard.
+  const from = (location.state as LoginState | null)?.from?.pathname ?? '/dashboard';
 
   function handleLogin(role: Role) {
     login(role);
-    // TODO: send the user back to `from` with useNavigate(), using { replace: true }
+    // replace: the login page should not stay in history, so Back doesn't return here.
+    navigate(from, { replace: true });
   }
 
   return (

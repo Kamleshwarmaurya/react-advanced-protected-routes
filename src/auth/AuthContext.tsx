@@ -33,18 +33,12 @@ export function AuthProvider({ children, initialUser = null }: AuthProviderProps
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
-      login: (role) => {
-        // TODO: set the user to DEMO_USERS[role]
-        void role;
-      },
-      logout: () => {
-        // TODO: clear the user (set it to null)
-      },
+      login: (role) => setUser(DEMO_USERS[role]),
+      logout: () => setUser(null),
     }),
     [user],
   );
 
-  void setUser; // remove this line once login/logout use setUser
   return <AuthContext value={value}>{children}</AuthContext>;
 }
 

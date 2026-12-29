@@ -2,6 +2,8 @@
 
 **Level:** Advanced · **Stack:** React 19 + TypeScript + Vite + Tailwind + React Router 7
 
+> You are on the **solution** branch. Switch to `main` for the starter.
+
 Practise guarding pages by login and by role with React Router layout routes, the React version of Angular route guards.
 
 ## Open in StackBlitz
